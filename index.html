@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Registration Form</h2>
+
+        <input type="text" id="name" placeholder="Enter Name"><br><br>
+
+        <input type="number" id="age" placeholder="Enter Age"><br><br>
+
+        <input type="email" id="email" placeholder="Enter Email"><br><br>
+
+        <select id="course">
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>B.Sc Computer Science</option>
+            <option>B.Com</option>
+            <option>MCA</option>
+        </select><br><br>
+
+        <button onclick="registerStudent()">Register</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function registerStudent() {
+
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let email = document.getElementById("email").value;
+            let course = document.getElementById("course").value;
+
+            // Validation
+            if (name === "" || age === "" || email === "" || course === "") {
+                document.getElementById("message").innerHTML = "Please fill in all fields.";
+                document.getElementById("message").style.color = "red";
+                return;
+            }
+
+            if (age < 18) {
+                document.getElementById("message").innerHTML = "Age must be 18 or above.";
+                document.getElementById("message").style.color = "orange";
+                return;
+            }
+
+            // Success Message
+            document.getElementById("message").innerHTML = "Registration Successful!";
+            document.getElementById("message").style.color = "green";
+
+            // Display in Console
+            console.log("Student Name:", name);
+            console.log("Age:", age);
+            console.log("Email:", email);
+            console.log("Course:", course);
+
+            // Alert Box
+            alert(
+                "Student Registered Successfully!\n\n" +
+                "Name: " + name +
+                "\nAge: " + age +
+                "\nEmail: " + email +
+                "\nCourse: " + course
+            );
+        }
+    </script>
+
+</body>
+</html>
